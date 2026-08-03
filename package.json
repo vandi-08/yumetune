@@ -1,0 +1,50 @@
+{
+  "name": "yumetune",
+  "productName": "YumeTune",
+  "version": "1.0.0",
+  "description": "A cozy, elegant anime-styled desktop music player",
+  "main": "main.js",
+  "author": "YumeTune",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.yumetune.app",
+    "productName": "YumeTune",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/icons/icon.ico"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "assets/icons/icon.png",
+      "category": "public.app-category.music"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "icon": "assets/icons/icon.png",
+      "category": "Audio"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

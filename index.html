@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>YumeTune</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app-backdrop"></div>
+<div id="app-root">
+
+  <!-- Titlebar -->
+  <div id="titlebar">
+    <div class="brand"><span class="dot"></span> YumeTune</div>
+    <div class="win-controls">
+      <button class="win-btn" id="btn-min" title="Minimize">
+        <svg viewBox="0 0 12 12"><rect x="2" y="5.5" width="8" height="1.2" rx="0.6" fill="currentColor"/></svg>
+      </button>
+      <button class="win-btn" id="btn-max" title="Maximize">
+        <svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1" stroke="currentColor" fill="none"/></svg>
+      </button>
+      <button class="win-btn close" id="btn-close" title="Close">
+        <svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="shell">
+    <!-- Rail navigation -->
+    <div id="rail">
+      <button class="rail-btn active" data-view="home" title="Now Playing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V6l11-2v12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      </button>
+      <button class="rail-btn" data-view="playlist" title="Playlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h13M4 12h13M4 18h9" stroke-linecap="round"/><circle cx="20" cy="16" r="2.4"/><path d="M20 16V6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="rail-btn" data-view="eq" title="Equalizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7" stroke-linecap="round"/><circle cx="5" cy="8" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="9" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button class="rail-btn" data-view="youtube" title="YouTube Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" data-view="settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </div>
+
+    <!-- Views -->
+    <div id="view-container">
+
+      <!-- Now Playing -->
+      <div class="view active" id="view-home">
+        <div class="np-main">
+          <div class="glass np-card">
+            <div class="art-frame" id="art-frame">
+              <div class="art-fallback" id="art-fallback">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V6l11-2v12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+              </div>
+              <img id="art-img" style="display:none;" />
+            </div>
+            <div class="np-meta">
+              <div class="np-eyebrow"><span class="pulse-dot" id="np-pulse" style="display:none;"></span><span id="np-status">Paused</span></div>
+              <div class="np-title" id="np-title">No song loaded</div>
+              <div class="np-artist" id="np-artist">Add music to get started</div>
+              <div class="np-album" id="np-album"></div>
+
+              <div class="progress-row">
+                <span id="time-current">0:00</span>
+                <div class="progress-track" id="progress-track">
+                  <div class="progress-fill" id="progress-fill"></div>
+                  <div class="progress-thumb" id="progress-thumb"></div>
+                  <input type="range" id="progress-range" min="0" max="1000" value="0" />
+                </div>
+                <span id="time-total">0:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass" style="padding:0;">
+            <div class="transport">
+              <button class="transport-btn toggle-btn" id="btn-shuffle" title="Shuffle playlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h3.5l8 12H21M14.5 6H21M3 18h3.5l3-4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 3.5L21 6l-2.5 2.5M18.5 15.5L21 18l-2.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="transport-btn" id="btn-prev" title="Previous">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 6l-9.5 6L20 18z"/></svg>
+              </button>
+              <button class="transport-btn play-main" id="btn-play" title="Play/Pause">
+                <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>
+                <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              </button>
+              <button class="transport-btn" id="btn-next" title="Next">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 6l9.5 6L4 18z"/></svg>
+              </button>
+              <button class="transport-btn toggle-btn" id="btn-playonce" title="Play Once — pick one random song, play it, then stop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="mode-badge">1×</span>
+              </button>
+            </div>
+            <div class="volume-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 010 8" stroke-linecap="round"/></svg>
+              <div class="vol-track" id="vol-track">
+                <div class="vol-fill" id="vol-fill"></div>
+                <input type="range" id="vol-range" min="0" max="100" value="70" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass companion-panel" id="companion-panel">
+          <span class="companion-caption">your companion</span>
+          <div class="companion-glow" id="companion-glow"></div>
+          <canvas id="char-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Playlist -->
+      <div class="view" id="view-playlist">
+        <div class="glass" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+          <div class="playlist-toolbar">
+            <div class="section-title">Library <span class="count" id="song-count">0 songs</span></div>
+            <div class="actions">
+              <button class="btn ghost small" id="btn-add-folder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                Add folder
+              </button>
+              <button class="btn primary small" id="btn-add-files">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                Add songs
+              </button>
+            </div>
+          </div>
+          <div class="song-list" id="song-list">
+            <div class="empty-state" id="playlist-empty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V6l11-2v12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+              <div>Your library is empty</div>
+              <div class="hint">Add MP3, WAV, or FLAC files to start building your playlist.</div>
+              <button class="btn primary small" id="btn-add-files-empty">Add songs</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Equalizer -->
+      <div class="view" id="view-eq">
+        <div class="glass" style="flex:1; display:flex; flex-direction:column; padding:22px; gap:18px;">
+          <div class="section-title">Equalizer</div>
+          <div class="eq-presets" id="eq-presets"></div>
+          <div class="eq-bands" id="eq-bands"></div>
+        </div>
+      </div>
+
+      <!-- YouTube -->
+      <div class="view" id="view-youtube">
+        <div class="yt-search-row">
+          <input type="text" id="yt-search-input" placeholder="Search for anime songs, OSTs, covers…" />
+          <button class="btn primary" id="yt-search-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+            Search
+          </button>
+        </div>
+        <div class="yt-body">
+          <div class="glass yt-results" id="yt-results">
+            <div class="yt-api-hint" id="yt-api-hint">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+              <div>Add a YouTube Data API key in Settings to search — then results, thumbnails, and titles will appear here.</div>
+            </div>
+          </div>
+          <div class="glass yt-player-pane">
+            <div class="yt-player-frame" id="yt-player-frame">
+              <div class="yt-empty">Select a result to play it here via the official YouTube player.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="view" id="view-settings">
+        <div class="settings-group">
+          <div class="section-title">Companion</div>
+          <div class="settings-label">Choose who keeps you company while you listen</div>
+          <div class="char-picker" id="char-picker"></div>
+        </div>
+
+        <div class="settings-group">
+          <div class="section-title">Theme</div>
+          <div class="settings-label">Accent color</div>
+          <div class="theme-picker" id="theme-picker"></div>
+        </div>
+
+        <div class="settings-group">
+          <div class="section-title">YouTube Search</div>
+          <div class="settings-label">YouTube Data API v3 key</div>
+          <input type="password" class="settings-input" id="yt-api-key-input" placeholder="Paste your API key here" />
+          <div class="settings-hint">
+            YumeTune only uses the official YouTube search + embedded player — it never downloads or extracts audio.
+            Get a free API key from the <a href="#" id="yt-console-link">Google Cloud Console</a> (enable "YouTube Data API v3"), then paste it above.
+          </div>
+          <button class="btn primary small" id="btn-save-key" style="align-self:flex-start;">Save key</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/character.js"></script>
+<script src="js/player.js"></script>
+<script src="js/library.js"></script>
+<script src="js/youtube.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
